@@ -1,4 +1,4 @@
-import { Manrope } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -6,6 +6,13 @@ const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-manrope",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+  style: ["normal", "italic"],
 });
 
 export const metadata = {
@@ -32,7 +39,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#4B0082",
+  themeColor: "#07040D",
 };
 
 const personSchema = {
@@ -63,12 +70,12 @@ const personSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${manrope.variable} ${fraunces.variable}`}>
       <body>
         <div id="top" />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-brand-deep"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-bold focus:text-night"
         >
           Skip to content
         </a>

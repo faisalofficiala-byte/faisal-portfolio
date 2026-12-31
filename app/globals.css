@@ -8,7 +8,11 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply overflow-x-clip bg-night font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 34rem at 85% -8%, rgba(106, 13, 173, 0.34), transparent 62%),
+      radial-gradient(46rem 30rem at -12% 22%, rgba(75, 0, 130, 0.3), transparent 60%);
+    background-attachment: fixed;
   }
 
   h1,
@@ -17,13 +21,14 @@
     text-wrap: balance;
   }
 
-  :focus-visible {
-    outline: 3px solid #8b2be2;
-    outline-offset: 3px;
+  ::selection {
+    background: #8b2be2;
+    color: #ffffff;
   }
 
-  .on-dark :focus-visible {
-    outline-color: #ede2ff;
+  :focus-visible {
+    outline: 3px solid #b56cff;
+    outline-offset: 3px;
   }
 }
 
@@ -33,11 +38,20 @@
   }
 
   .section {
-    @apply py-20 sm:py-28;
+    @apply relative py-20 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[0.28em] text-brand-soft;
   }
 
   .section-title {
-    @apply max-w-2xl text-3xl font-extrabold tracking-tight sm:text-5xl;
+    @apply mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.04] tracking-tight text-white sm:text-6xl;
+  }
+
+  .section-title em,
+  .display-accent {
+    @apply font-display italic text-brand-soft;
   }
 
   .section-lead {
@@ -45,28 +59,27 @@
   }
 
   .card {
-    @apply rounded-card border border-brand-lavender bg-white p-6 shadow-soft sm:p-8;
+    @apply rounded-card border border-night-line bg-night-card/80 p-6 shadow-soft backdrop-blur sm:p-8;
   }
 
   .btn {
-    @apply inline-flex min-h-[3rem] items-center justify-center rounded-full px-6 py-3 text-center text-sm font-bold transition duration-200;
+    @apply inline-flex min-h-[3rem] items-center justify-center rounded-full px-6 py-3 text-center text-sm font-bold transition duration-300;
   }
 
   .btn-primary {
-    @apply btn bg-brand-deep text-white hover:bg-brand;
+    @apply btn bg-white text-night hover:bg-brand-lavender;
   }
 
   .btn-secondary {
-    @apply btn border-2 border-brand-deep text-brand-deep hover:bg-brand-lavender;
+    @apply btn border border-brand-soft/50 text-white hover:border-brand-soft hover:bg-brand/25;
   }
 
   .btn-light {
-    @apply btn bg-white text-brand-deep hover:bg-brand-lavender;
+    @apply btn bg-night text-white hover:bg-brand-deep;
   }
 
-  /* Roof-pitch shape used as the visual signature */
-  .gable {
-    clip-path: polygon(50% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+  .btn-purple {
+    @apply btn bg-brand text-white shadow-glow hover:bg-brand-bright;
   }
 }
 
@@ -87,5 +100,6 @@
 
   [data-reveal] {
     transform: none !important;
+    opacity: 1 !important;
   }
 }
