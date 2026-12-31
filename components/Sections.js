@@ -66,36 +66,21 @@ const steps = [
   },
 ];
 
-function ConceptArt({ headline, button, id }) {
+function ConceptArt({ headline, button }) {
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-brand-deep to-brand-bright p-5 text-white">
-      <svg viewBox="0 0 320 150" className="w-full" aria-hidden="true">
-        <circle cx="262" cy="38" r="22" fill="#B56CFF" />
-        <path d="M58 82 160 24l102 58v56H58z" fill="#EDE2FF" />
-        <path
-          d="M34 90 160 18l126 72"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {id === "replacement" ? (
-          <path
-            d="M100 80h120M82 96h156M100 80v16M140 80v16M180 80v16M220 80v16M120 96v16M160 96v16M200 96v16M82 112h156"
-            stroke="#8B2BE2"
-            strokeWidth="3"
-            fill="none"
-          />
-        ) : (
-          <>
-            <circle cx="160" cy="92" r="24" fill="#FFFFFF" stroke="#6A0DAD" strokeWidth="7" />
-            <path d="m178 110 24 22" stroke="#6A0DAD" strokeWidth="9" strokeLinecap="round" />
-          </>
-        )}
-      </svg>
-      <p className="mt-4 text-xl font-extrabold leading-snug">{headline}</p>
-      <span className="mt-3 inline-block rounded-full bg-white px-4 py-2 text-xs font-bold text-brand-deep">
+    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-deep via-brand to-brand-bright p-6 text-white">
+      <div
+        aria-hidden="true"
+        className="absolute -right-10 -top-14 h-44 w-44 rounded-full border-[22px] border-brand-soft/35"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-16 -left-8 h-40 w-40 rounded-full bg-brand-soft/25 blur-2xl"
+      />
+      <p className="relative font-display text-3xl font-semibold italic leading-tight">
+        {headline}
+      </p>
+      <span className="relative mt-5 inline-block rounded-full bg-white px-4 py-2 text-xs font-bold text-night">
         {button}
       </span>
     </div>
@@ -104,15 +89,19 @@ function ConceptArt({ headline, button, id }) {
 
 export function ProofStrip() {
   return (
-    <section aria-label="Verified experience" className="on-dark bg-brand-deep text-white">
-      <ul className="container-site grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {siteConfig.proofPoints.map((point) => (
-          <li key={point.label} className="border-l-2 border-brand-soft pl-4">
-            <p className="text-3xl font-extrabold">{point.value}</p>
-            <p className="mt-1 font-bold">{point.label}</p>
-            <p className="mt-2 text-sm leading-relaxed text-brand-lavender">
-              {point.note}
-            </p>
+    <section aria-label="Verified experience" className="border-b border-night-line">
+      <ul className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        {siteConfig.proofPoints.map((point, index) => (
+          <li key={point.label}>
+            <Reveal delay={index * 0.1}>
+              <p className="font-display text-5xl font-semibold italic text-brand-soft">
+                {point.value}
+              </p>
+              <p className="mt-2 font-bold text-white">{point.label}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                {point.note}
+              </p>
+            </Reveal>
           </li>
         ))}
       </ul>
@@ -123,21 +112,35 @@ export function ProofStrip() {
 export function Problem() {
   return (
     <section className="section">
-      <div className="container-site grid gap-12 lg:grid-cols-2">
-        <div>
+      <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <p className="eyebrow">The problem</p>
           <h2 className="section-title">
-            Good roofing work does not automatically bring enquiries
+            Good roofing work does not automatically bring <em>enquiries</em>
           </h2>
           <p className="section-lead">
             Posting now and then or boosting a post can leave gaps between a
             homeowner seeing your company and asking for a quote.
           </p>
-        </div>
-        <ul className="divide-y divide-brand-lavender border-y border-brand-lavender">
-          {problems.map((problem) => (
-            <li key={problem.title} className="py-6">
-              <h3 className="text-lg font-extrabold">{problem.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-muted">{problem.text}</p>
+        </Reveal>
+        <ul className="divide-y divide-night-line border-y border-night-line">
+          {problems.map((problem, index) => (
+            <li key={problem.title}>
+              <Reveal delay={index * 0.08} y={24}>
+                <div className="group flex gap-6 py-7 transition duration-300 hover:pl-2">
+                  <span className="font-display text-xl font-semibold italic text-brand-soft">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-extrabold text-white">
+                      {problem.title}
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-ink-muted">
+                      {problem.text}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -148,39 +151,65 @@ export function Problem() {
 
 export function Services() {
   return (
-    <section id="services" className="section bg-white">
+    <section id="services" className="section">
       <div className="container-site">
-        <h2 className="section-title">Three services for roofing companies</h2>
-        <p className="section-lead">
-          Each one supports the same aim: turning attention into enquiries you
-          can follow up.
-        </p>
-        <div className="mt-12 space-y-6">
-          {siteConfig.services.map((service) => (
-            <Reveal key={service.id}>
-              <article className="card grid gap-6 lg:grid-cols-2 lg:gap-12">
-                <div>
-                  <h3 className="text-2xl font-extrabold tracking-tight">
+        <Reveal>
+          <p className="eyebrow">Services</p>
+          <h2 className="section-title">
+            What I bring to your <em>roofing company.</em>
+          </h2>
+          <p className="section-lead">
+            Three services, one aim: turning attention into enquiries you can
+            follow up.
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {siteConfig.services.map((service, index) => {
+            const featured = index === siteConfig.services.length - 1;
+            return (
+              <Reveal key={service.id} delay={index * 0.12} className="h-full">
+                <article
+                  className={`flex h-full flex-col rounded-card border p-7 transition duration-500 hover:-translate-y-2 sm:p-8 ${
+                    featured
+                      ? "border-brand-bright bg-gradient-to-b from-brand to-brand-deep shadow-glow"
+                      : "border-night-line bg-night-card/80 shadow-soft hover:border-brand-soft/60"
+                  }`}
+                >
+                  <p
+                    className={`font-display text-2xl font-semibold italic ${
+                      featured ? "text-brand-lavender" : "text-brand-soft"
+                    }`}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-14 font-display text-3xl font-semibold leading-tight text-white">
                     {service.title}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-ink-muted">
+                  <p
+                    className={`mt-4 leading-relaxed ${
+                      featured ? "text-brand-lavender" : "text-ink-muted"
+                    }`}
+                  >
                     {service.summary}
                   </p>
-                </div>
-                <ul className="space-y-3 rounded-2xl bg-paper p-5">
-                  {service.points.map((point) => (
-                    <li key={point} className="flex gap-3 font-semibold">
-                      <span
-                        className="gable mt-1.5 h-3 w-3 shrink-0 bg-brand"
-                        aria-hidden="true"
-                      />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
+                  <ul className="mt-7 space-y-3 border-t border-white/10 pt-6">
+                    {service.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex gap-3 text-sm font-semibold text-white"
+                      >
+                        <span aria-hidden="true" className="text-brand-soft">
+                          ✦
+                        </span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -191,54 +220,62 @@ export function Work() {
   return (
     <section id="work" className="section">
       <div className="container-site">
-        <h2 className="section-title">Selected proof and concept work</h2>
-        <p className="section-lead">
-          What I have done is kept separate from ideas I have designed for
-          roofing.
-        </p>
+        <Reveal>
+          <p className="eyebrow">Proof and concepts</p>
+          <h2 className="section-title">
+            Selected proof and <em>concept work</em>
+          </h2>
+          <p className="section-lead">
+            What I have done is kept separate from ideas I have designed for
+            roofing.
+          </p>
+        </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <article className="card">
-            <p className="text-sm font-bold text-brand">Meta Ads test</p>
-            <h3 className="mt-2 text-2xl font-extrabold">
-              25 WhatsApp conversations generated
-            </h3>
-            <p className="mt-3 leading-relaxed text-ink-muted">
-              A focused Meta Ads test produced 25 WhatsApp conversations. It was
-              not a roofing-client campaign, and it does not predict results for
-              your business.
-            </p>
-          </article>
-          <article className="card">
-            <p className="text-sm font-bold text-brand">Research experience</p>
-            <h3 className="mt-2 text-2xl font-extrabold">
-              50 international local businesses reviewed
-            </h3>
-            <p className="mt-3 leading-relaxed text-ink-muted">
-              I researched gaps in their digital presence and lead generation.
-              These businesses were research subjects, not clients.
-            </p>
-          </article>
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <Reveal className="h-full">
+            <article className="card h-full transition duration-500 hover:-translate-y-1.5 hover:border-brand-soft/60">
+              <p className="eyebrow">Meta Ads test</p>
+              <h3 className="mt-4 font-display text-3xl font-semibold text-white">
+                25 WhatsApp conversations generated
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink-muted">
+                A focused Meta Ads test produced 25 WhatsApp conversations. It
+                was not a roofing-client campaign, and it does not predict
+                results for your business.
+              </p>
+            </article>
+          </Reveal>
+          <Reveal delay={0.12} className="h-full">
+            <article className="card h-full transition duration-500 hover:-translate-y-1.5 hover:border-brand-soft/60">
+              <p className="eyebrow">Research experience</p>
+              <h3 className="mt-4 font-display text-3xl font-semibold text-white">
+                50 international local businesses reviewed
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink-muted">
+                I researched gaps in their digital presence and lead
+                generation. These businesses were research subjects, not
+                clients.
+              </p>
+            </article>
+          </Reveal>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          {concepts.map((concept) => (
-            <Reveal key={concept.id}>
-              <article className="card h-full">
-                <p className="inline-block rounded-full bg-brand-lavender px-4 py-1.5 text-sm font-bold text-brand-deep">
+          {concepts.map((concept, index) => (
+            <Reveal key={concept.id} delay={index * 0.12} className="h-full">
+              <article className="card h-full transition duration-500 hover:-translate-y-1.5 hover:border-brand-soft/60">
+                <p className="inline-block rounded-full border border-brand-soft/50 px-4 py-1.5 text-sm font-bold text-brand-soft">
                   Concept campaign
                 </p>
-                <h3 className="mb-5 mt-4 text-2xl font-extrabold">{concept.title}</h3>
-                <ConceptArt
-                  id={concept.id}
-                  headline={concept.headline}
-                  button={concept.button}
-                />
-                <dl className="mt-6 space-y-4">
+                <h3 className="mb-6 mt-5 font-display text-3xl font-semibold text-white">
+                  {concept.title}
+                </h3>
+                <ConceptArt headline={concept.headline} button={concept.button} />
+                <dl className="mt-7 space-y-4">
                   {concept.details.map(([term, description]) => (
-                    <div key={term}>
-                      <dt className="font-extrabold">{term}</dt>
-                      <dd className="mt-1 leading-relaxed text-ink-muted">
+                    <div key={term} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                      <dt className="font-extrabold text-white">{term}</dt>
+                      <dd className="leading-relaxed text-ink-muted">
                         {description}
                       </dd>
                     </div>
@@ -255,17 +292,30 @@ export function Work() {
 
 export function Process() {
   return (
-    <section id="process" className="section bg-brand-lavender">
+    <section id="process" className="section border-y border-night-line bg-night-panel/60">
       <div className="container-site">
-        <h2 className="section-title">My four-step working process</h2>
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal>
+          <p className="eyebrow">Process</p>
+          <h2 className="section-title">
+            My four-step <em>working process</em>
+          </h2>
+        </Reveal>
+        <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="rounded-card bg-white p-6 shadow-soft">
-              <span className="gable flex h-14 w-12 items-center justify-center bg-brand-deep pt-2 text-lg font-extrabold text-white">
-                {index + 1}
-              </span>
-              <h3 className="mt-5 text-xl font-extrabold">{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink-muted">{step.text}</p>
+            <li key={step.title}>
+              <Reveal delay={index * 0.1} className="h-full">
+                <div className="h-full rounded-card border border-night-line bg-night-card/80 p-7 transition duration-500 hover:-translate-y-2 hover:border-brand-soft/60">
+                  <span className="font-display text-4xl font-semibold italic text-brand-soft">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-10 font-display text-2xl font-semibold text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-ink-muted">
+                    {step.text}
+                  </p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>

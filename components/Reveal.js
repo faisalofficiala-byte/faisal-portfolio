@@ -1,18 +1,28 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-// Moves content up slightly on scroll. It never hides content,
-// and globals.css switches the movement off for reduced motion.
-export default function Reveal({ children, className = "", delay = 0 }) {
+// Scroll-reveal wrapper: fades and rises into view once.
+// With reduced motion it renders content plainly, with no movement.
+export default function Reveal({ children, className = "", delay = 0, y = 36 }) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return (
+      <div data-reveal className={className}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
       data-reveal
       className={className}
-      initial={{ y: 16 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

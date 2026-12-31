@@ -33,36 +33,24 @@ export default function Header() {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-lavender bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-night-line bg-night/85 backdrop-blur-xl">
       <div className="container-site flex h-20 items-center justify-between gap-3">
-        <a href="#top" className="flex items-center gap-2 rounded-lg">
-          <svg
-            viewBox="0 0 32 32"
-            className="hidden h-8 w-8 shrink-0 min-[380px]:block"
-            aria-hidden="true"
-          >
-            <rect width="32" height="32" rx="8" fill="#4B0082" />
-            <path
-              d="M6 19 16 9l10 10"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span className="text-base font-extrabold tracking-tight sm:text-lg">
+        <a href="#top" className="flex items-baseline gap-2 rounded-lg">
+          <span className="font-display text-2xl font-semibold italic text-brand-soft">
+            FB
+          </span>
+          <span className="hidden text-base font-extrabold tracking-tight text-white min-[420px]:block sm:text-lg">
             {siteConfig.name}
           </span>
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-8">
             {siteConfig.navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded text-sm font-semibold text-ink-muted transition hover:text-brand-deep"
+                  className="rounded text-sm font-semibold text-ink-muted transition hover:text-brand-soft"
                 >
                   {link.label}
                 </a>
@@ -76,7 +64,7 @@ export default function Header() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary !min-h-[2.75rem] !px-4"
+            className="btn-primary !min-h-[2.75rem] !px-5"
           >
             WhatsApp
             <span className="sr-only"> (opens in a new tab)</span>
@@ -85,7 +73,7 @@ export default function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-lavender text-brand-deep lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-night-line text-white lg:hidden"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -108,14 +96,14 @@ export default function Header() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!isOpen}
-        className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-brand-lavender bg-white lg:hidden"
+        className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-night-line bg-night lg:hidden"
       >
         <ul className="container-site py-3">
           {siteConfig.navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="block rounded-lg py-3 text-base font-semibold hover:text-brand"
+                className="block rounded-lg py-3 font-display text-2xl font-medium text-white hover:text-brand-soft"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
