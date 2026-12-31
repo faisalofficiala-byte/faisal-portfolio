@@ -11,7 +11,7 @@ const faqs = [
   {
     question: "Have you produced results for roofing clients?",
     answer:
-      "This website does not show any roofing-client results. The 25 WhatsApp conversations came from a focused Meta Ads test that was not a roofing-client campaign, and the roofing campaigns shown are concepts.",
+      "This website does not show any roofing-client results yet. The real result shown, 339 messaging conversations at PKR 3.27 each, is from an education client campaign for Al Raza Academy, and the roofing campaigns shown are clearly labelled concepts. My lead-generation experience also includes thousands of leads generated through paid and organic marketing in admissions work.",
   },
   {
     question: "How much does it cost?",
@@ -65,7 +65,11 @@ export function About() {
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">
             My background combines paid advertising, graphic design, social
-            media marketing and WhatsApp follow-up. You work with me directly.
+            media marketing and WhatsApp follow-up. I have generated thousands
+            of leads through paid marketing and organic marketing, managing
+            thousands of rupees in ad spend, including as Admission Manager
+            at an NDA Digital Skills franchise academy since July 2025. You
+            work with me directly.
           </p>
 
           {/* Clean frame only: the photo itself is shown whole and unaltered. */}

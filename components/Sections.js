@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import { siteConfig } from "@/lib/site-config";
 
@@ -231,21 +232,69 @@ export function Work() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <Reveal className="mt-14">
+          <article className="card transition duration-500 hover:border-brand-soft/60">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <p className="eyebrow">Real client result · Education</p>
+                <h3 className="mt-4 font-display text-4xl font-semibold leading-tight text-white">
+                  339 conversations for <em className="italic text-brand-soft">Al Raza Academy</em>
+                </h3>
+                <p className="mt-4 leading-relaxed text-ink-muted">
+                  One Meta Ads campaign for this education client started 339
+                  messaging conversations at PKR 3.27 each. It is an
+                  admissions result, not a roofing result, and it does not
+                  predict results for your business. It shows the same
+                  campaign discipline I bring to roofing enquiries: a clear
+                  offer, a simple way to message, and consistent follow-up.
+                </p>
+                <p className="mt-4 leading-relaxed text-ink-muted">
+                  Across my work, including as Admission Manager at an NDA
+                  Digital Skills franchise academy since July 2025, I have
+                  generated thousands of leads through paid marketing and
+                  organic marketing, managing thousands of rupees in ad
+                  spend.
+                </p>
+                <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
+                  {[
+                    ["339", "Messaging conversations started"],
+                    ["PKR 3.27", "Cost per conversation"],
+                    ["PKR 1,108.89", "Amount spent"],
+                    ["13,766", "Reach · 19,043 impressions"],
+                  ].map(([value, label]) => (
+                    <div key={label} className="border-t border-night-line pt-4">
+                      <dt className="sr-only">{label}</dt>
+                      <dd className="font-display text-3xl font-semibold italic text-brand-soft">
+                        {value}
+                      </dd>
+                      <dd className="mt-1 text-sm font-semibold text-ink-muted">
+                        {label}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <figure className="mx-auto w-full max-w-sm">
+                <div className="overflow-hidden rounded-2xl border border-brand-soft/40 bg-white shadow-lift">
+                  <Image
+                    src="/images/ad-result.png"
+                    alt="Meta Ads results screenshot for the Al Raza Academy campaign: 339 messaging conversations started, PKR 3.27 cost per messaging conversation, PKR 1,108.89 amount spent, 13,766 reach and 19,043 impressions"
+                    width={527}
+                    height={603}
+                    sizes="(min-width: 1024px) 384px, 90vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+                <figcaption className="mt-3 text-center text-sm text-ink-muted">
+                  Actual campaign results from Meta Ads Manager.
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </Reveal>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           <Reveal className="h-full">
-            <article className="card h-full transition duration-500 hover:-translate-y-1.5 hover:border-brand-soft/60">
-              <p className="eyebrow">Meta Ads test</p>
-              <h3 className="mt-4 font-display text-3xl font-semibold text-white">
-                25 WhatsApp conversations generated
-              </h3>
-              <p className="mt-3 leading-relaxed text-ink-muted">
-                A focused Meta Ads test produced 25 WhatsApp conversations. It
-                was not a roofing-client campaign, and it does not predict
-                results for your business.
-              </p>
-            </article>
-          </Reveal>
-          <Reveal delay={0.12} className="h-full">
             <article className="card h-full transition duration-500 hover:-translate-y-1.5 hover:border-brand-soft/60">
               <p className="eyebrow">Research experience</p>
               <h3 className="mt-4 font-display text-3xl font-semibold text-white">
@@ -255,6 +304,20 @@ export function Work() {
                 I researched gaps in their digital presence and lead
                 generation. These businesses were research subjects, not
                 clients.
+              </p>
+            </article>
+          </Reveal>
+          <Reveal delay={0.12} className="h-full">
+            <article className="card h-full transition duration-500 hover:-translate-y-1.5 hover:border-brand-soft/60">
+              <p className="eyebrow">Admissions marketing</p>
+              <h3 className="mt-4 font-display text-3xl font-semibold text-white">
+                Thousands of leads, paid and organic
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink-muted">
+                As Admission Manager at an NDA Digital Skills franchise
+                academy since July 2025, I run admissions marketing and
+                WhatsApp follow-up, part of generating thousands of leads
+                through paid and organic marketing.
               </p>
             </article>
           </Reveal>
